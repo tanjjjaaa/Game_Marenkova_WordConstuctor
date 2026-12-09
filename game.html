@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Игра</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/game.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <main>
+        <h1>Словесный конструктор</h1>
+        <div class="stats">
+            <span id="level"></span>
+            <span id="score"></span>
+            <span id="timer"></span>
+        </div>
+        <p id="difficulty" class="difficulty"></p>
+        <h2 id="question"></h2>
+        <p id="instruction"></p>
+        <div id="board"></div>
+        <div id="answer" class="answer"></div>
+        <p id="feedback" role="status"></p>
+        <button id="check">
+            Проверить
+        </button>
+        <button id="reset" class="secondary">
+            Сбросить ответ
+        </button>
+        <button id="finish" class="secondary">
+            Завершить уровень
+        </button>
+    </main>
+    <script src="storage.js"></script>
+    <script src="data.js"></script>
+    <script src="level1.js"></script>
+    <script src="level2.js"></script>
+    <script src="level3.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>

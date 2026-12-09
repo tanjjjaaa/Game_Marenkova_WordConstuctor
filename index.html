@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Словесный конструктор</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/start.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="start-page">
+    <!-- Декоративные элементы фона -->
+    <div class="background-decoration" aria-hidden="true">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+    </div>
+    <main class="start-container">
+        <!-- Заголовок игры -->
+        <header class="start-header">
+            <h1>
+                Словесный<br>
+                конструктор
+            </h1>
+        </header>
+        <section class="start-card">
+            <p class="game-description">
+                Составляй предложения, работай со словами
+                и частями речи, исправляй ошибки
+                и зарабатывай баллы!
+            </p>
+            <div class="game-info">
+                <span>3 уровня</span>
+                <span>15 заданий</span>
+                <span>До 300 баллов</span>
+            </div>
+            <!-- Форма авторизации -->
+            <form id="start" class="start-form">
+                <div class="input-wrapper">
+                    <svg class="input-icon"
+                         viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7"
+                         aria-hidden="true">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M4 21v-2a8 8 0 0 1 16 0v2"></path>
+                    </svg>
+                    <input
+                        id="name"
+                        type="text"
+                        placeholder="Введите имя"
+                        aria-label="Имя игрока"
+                        maxlength="40"
+                        autocomplete="off"
+                        required
+                    >
+                </div>
+                <button type="submit" class="start-button">
+                    Начать игру
+                    <span class="button-arrow">→</span>
+                </button>
+            </form>
+            <!-- Переход к рейтингу -->
+            <a href="result.html" class="rating-link">
+                <svg class="rating-icon"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.7"
+                     aria-hidden="true">
+                    <path d="M8 21h8"></path>
+                    <path d="M12 17v4"></path>
+                    <path d="M7 3h10v8a5 5 0 0 1-10 0z"></path>
+                    <path d="M7 5H3v2a4 4 0 0 0 4 4"></path>
+                    <path d="M17 5h4v2a4 4 0 0 1-4 4"></path>
+                </svg>
+                Рейтинг игроков
+            </a>
+        </section>
+    </main>
+    <script src="start.js"></script>
+</body>
+</html>
