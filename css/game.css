@@ -1,0 +1,541 @@
+/* Игровая страница */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 35px;
+}
+.stats span {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 65px;
+    padding: 12px;
+    background-color: var(--color-success-bg);
+    color: var(--color-primary);
+    border-radius: var(--radius-small);
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+}
+#timer {
+    background-color: #f9d2c8;
+    color: #8c6329;
+    font-variant-numeric: tabular-nums;
+}
+#question {
+    margin-bottom: 10px;
+    font-size: 28px;
+    font-weight: 700;
+}
+#instruction {
+    margin-bottom: 25px;
+    color: var(--color-muted);
+    font-size: 16px;
+}
+#board {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    width: 100%;
+    min-height: 140px;
+    margin-bottom: 20px;
+    padding: 25px;
+    background-color: #dfd4bf;
+    border-radius: var(--radius-medium);
+}
+.answer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: 100%;
+    min-height: 110px;
+    margin-bottom: 20px;
+    padding: 20px;
+    background-color: #e1ebf5;
+    border: 2px solid var(--color-sage);
+    border-radius: var(--radius-medium);
+    font-size: 21px;
+    font-weight: 500;
+    transition:
+        background-color 0.2s,
+        border-color 0.2s;
+}
+.answer:empty::before {
+    content: "Здесь появится ваш ответ";
+    color: var(--color-muted);
+    font-size: 16px;
+    font-weight: 400;
+}
+.answer:hover {
+    border-color: var(--color-primary);
+}
+/* Игровые карточки со словами */
+.word {
+    min-width: 90px;
+    margin: 0;
+    padding: 14px 22px;
+    background-color: var(--color-surface);
+    color: var(--color-primary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-small);
+    font-size: 20px;
+    font-weight: 600;
+    box-shadow: 0 4px 0 #c9bda8;
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+    animation: appear 0.3s ease;
+}
+.word[draggable="true"] {
+    cursor: grab;
+}
+.word[draggable="true"]:active {
+    cursor: grabbing;
+}
+.word:hover:not(:disabled) {
+    background-color: #f9edc9;
+    border-color: var(--color-sage);
+    transform: translateY(-3px);
+}
+.word.selected {
+    background-color: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+    box-shadow: 0 4px 0 var(--color-primary-hover);
+}
+.word.selected:hover:not(:disabled) {
+    background-color: var(--color-primary-hover);
+}
+.answer .word {
+    background-color: var(--color-success-bg);
+    border-color: var(--color-sage);
+    box-shadow: 0 4px 0 #a9bdd0;
+}
+.moving {
+    animation: float 1.8s ease-in-out infinite alternate;
+}
+/* Обратная связь */
+#feedback {
+    min-height: 30px;
+    margin: 15px 0;
+    padding: 12px 20px;
+    border-radius: var(--radius-small);
+    font-size: 18px;
+    font-weight: 600;
+    text-align: center;
+}
+#feedback:empty {
+    padding: 0;
+}
+.good {
+    background-color: var(--color-success-bg);
+    color: var(--color-success);
+}
+.wrong {
+    background-color: var(--color-error-bg);
+    color: var(--color-error);
+}
+#next {
+    background-color: var(--color-primary);
+}
+#finish {
+    color: var(--color-error);
+    border-color: #ddc1b6;
+}
+#finish:hover:not(:disabled) {
+    background-color: var(--color-error-bg);
+}
+/* Первый уровень: изображения и перетаскивание */
+.sentence-zone .word {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 60px;
+    animation: none;
+}
+.word-image {
+    display: block;
+    width: auto;
+    max-width: 130px;
+    height: 30px;
+    object-fit: contain;
+    pointer-events: none;
+}
+#board.drop-active,
+.answer.drop-active {
+    background-color: var(--color-success-bg);
+    outline: 2px dashed var(--color-primary);
+    outline-offset: -2px;
+}
+.word.dragging {
+    opacity: 0.45;
+}
+.word.drop-before::before,
+.word.drop-after::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    border-radius: 4px;
+    background-color: var(--color-terracotta);
+}
+.word.drop-before::before {
+    left: -8px;
+}
+.word.drop-after::after {
+    right: -8px;
+}
+/* Второй уровень: свободное движение слов */
+#board.motion-board {
+    display: block;
+    height: 340px;
+    padding: 0;
+    overflow: hidden;
+}
+.motion-board .floating-word {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: max-content;
+    max-width: 46%;
+    min-width: 0;
+    padding: 12px 16px;
+    white-space: nowrap;
+    font-size: clamp(13px, 2.4vw, 20px);
+    animation: none;
+    transition: background-color 0.15s, border-color 0.15s;
+    will-change: transform;
+}
+.motion-board .part-correct {
+    background: var(--color-success-bg);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+    opacity: 1;
+}
+.motion-board .part-wrong {
+    background: var(--color-error-bg);
+    border-color: var(--color-error);
+    color: var(--color-error);
+    opacity: 1;
+}
+/* Третий уровень: исправление предложений */
+.fix-board .word {
+    animation: none;
+}
+.fix-answer {
+    gap: 10px;
+}
+.fix-target {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 65px;
+    min-width: 120px;
+    padding: 10px;
+    border: 2px dashed var(--color-sage);
+    border-radius: var(--radius-small);
+    color: var(--color-muted);
+    font-size: 16px;
+}
+.fix-trash {
+    width: 100%;
+    flex-direction: column;
+    background: var(--color-error-bg);
+    border-color: #ddc1b6;
+    color: var(--color-error);
+}
+.fix-target.drop-active {
+    border-color: var(--color-primary);
+    background: var(--color-success-bg);
+}
+.fix-target .fix-picked {
+    animation: none;
+}
+.fix-target .fix-correct {
+    background: var(--color-success-bg);
+    border-color: var(--color-primary);
+    opacity: 1;
+}
+.fix-target .fix-wrong {
+    background: var(--color-error-bg);
+    border-color: var(--color-error);
+    color: var(--color-error);
+    opacity: 1;
+}
+/* Сложность и размеры карточек */
+.difficulty {
+    color: var(--color-muted);
+    font-size: 14px;
+    text-align: center;
+}
+.stats > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.word {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+.fix-target {
+    max-width: 100%;
+}
+/* Оформление области ответа третьего уровня */
+.answer.fix-remove-mode,
+.answer.fix-remove-mode:hover {
+    background: var(--color-error-bg);
+    border: 2px solid var(--color-error);
+    padding: 0;
+}
+.fix-remove-mode .fix-trash {
+    align-self: stretch;
+    min-height: 106px;
+    border: none;
+    background: transparent;
+    border-radius: var(--radius-medium);
+}
+.fix-remove-mode .fix-trash.drop-active {
+    background: #f0c9bf;
+    outline: none;
+}
+.fix-remove-mode .fix-trash .word,
+.fix-remove-mode .fix-trash .word:hover:not(:disabled) {
+    background: #f4d0c7;
+    border-color: var(--color-error);
+    color: var(--color-error);
+    box-shadow: 0 4px 0 #ddb1a6;
+}
+.answer.fix-add-mode,
+.answer.fix-add-mode:hover {
+    border: 2px solid #8fa8bf;
+}
+.fix-add-mode .fix-gap.fix-filled {
+    border-color: transparent;
+    background: transparent;
+    padding: 0;
+    min-width: 0;
+    min-height: 0;
+}
+.fix-add-mode .fix-gap.fix-filled.drop-active {
+    background: var(--color-success-bg);
+    border-color: var(--color-primary);
+}
+#check {
+    background: #315d86;
+    box-shadow: 0 3px 0 #244766;
+}
+#check:hover:not(:disabled) {
+    background: #244766;
+}
+.stats span {
+    background: #dce8f3;
+    color: #315d86;
+    border: 1px solid #a9bdd0;
+}
+#score {
+    background: #f5e5b7;
+    color: #53452e;
+    border-color: #d6b96e;
+}
+#timer {
+    background: #f1d7cd;
+    color: #8c4838;
+    border-color: #d7a99a;
+}
+#board {
+    border: 1px solid #bba98b;
+    background-color: #dfd4bf;
+}
+.word {
+    background: #fffdf7;
+    color: #30343b;
+    border-color: #bba98b;
+    box-shadow: 0 4px 0 #c4b393;
+}
+.answer .word {
+    background: #e1ebf5;
+    color: #263f58;
+    border-color: #8fa8bf;
+}
+#board.drop-active, .answer.drop-active, .fix-target.drop-active {
+    background: #dce8f3;
+}
+.motion-board .part-correct, .fix-target .fix-correct {
+    color: #365c49;
+    background: var(--color-success-bg);
+    border-color: #365c49;
+}
+.motion-board .part-wrong, .fix-target .fix-wrong {
+    color: var(--color-error);
+    background: var(--color-error-bg);
+    border-color: var(--color-error);
+}
+.fix-remove-mode .fix-trash .word, .fix-remove-mode .fix-trash .word:hover:not(:disabled) {
+    background: #f4d0c7;
+    color: var(--color-error);
+    border-color: var(--color-error);
+}
+
+.fix-word-card {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+.fix-word-number {
+    font-size: 0.85em;
+    opacity: 0.65;
+}
+.fix-word-text {
+    display: inline-block;
+    transition: transform 0.3s ease;
+}
+.fix-word-text.flipped-word {
+    transform: rotate(180deg);
+}
+/* Оформление без рамок */
+.stats span, #score, #timer, #board, .answer, .answer:hover {
+    border-color: transparent;
+}
+.word {
+    border-color: transparent;
+    box-shadow: 0 2px 0 #c4b393;
+}
+.word:hover:not(:disabled), .answer .word {
+    border-color: transparent;
+}
+.answer.fix-remove-mode, .answer.fix-remove-mode:hover {
+    border-color: transparent;
+}
+.fix-remove-mode .fix-trash .word, .fix-remove-mode .fix-trash .word:hover:not(:disabled) {
+    border-color: transparent;
+}
+#finish {
+    border-color: transparent;
+}
+.fix-target:not(.drop-active) {
+    border-color: transparent;
+}
+.fix-gap:not(.fix-filled):not(.drop-active) {
+    background: #dce8f3;
+}
+
+/* Перетаскивание третьего уровня */
+.fix-add-mode .fix-gap:not(.fix-filled) {
+    border: 2px dashed var(--color-sage);
+}
+.fix-add-mode .fix-gap.fix-filled {
+    border-color: transparent;
+}
+.fix-board .fix-word-card {
+    touch-action: none;
+    cursor: grab;
+    transition: none;
+}
+.fix-board .fix-word-card:hover:not(:disabled), .fix-answer .word:hover:not(:disabled) {
+    transform: none;
+}
+.fix-board .fix-drag-source {
+    opacity: 0;
+}
+.fix-drag-ghost {
+    position: fixed;
+    z-index: 9999;
+    margin: 0;
+    pointer-events: none;
+    max-width: none;
+    animation: none;
+    transition: none;
+    transform: none;
+    cursor: grabbing;
+}
+.fix-drag-ghost .fix-word-text {
+    transition: none;
+}
+.fix-answer .fix-picked {
+    animation: none;
+    transition: none;
+}
+.fix-add-mode .fix-gap .fix-picked:not(.fix-wrong),
+.fix-add-mode .fix-gap .fix-correct {
+    background: #e1ebf5;
+    color: #263f58;
+    border-color: transparent;
+}
+
+/* Круговой таймер */
+#timer {
+    position: relative;
+    isolation: isolate;
+    justify-self: center;
+    align-self: center;
+    width: 65px;
+    height: 65px;
+    min-height: 65px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: conic-gradient(var(--timer-color, #57936a) var(--timer-progress, 360deg), #e5ded0 0deg);
+    color: var(--color-text);
+    font-size: 23px;
+    font-weight: 700;
+}
+#timer::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border-radius: 50%;
+    background: var(--color-background);
+    z-index: -1;
+}
+@media (max-width: 600px) {
+    #timer {
+        width: 50px;
+        height: 50px;
+        min-height: 50px;
+        padding: 0;
+        font-size: 18px;
+    }
+    #timer::before {
+        inset: 4px;
+    }
+}
+
+.stats {
+    grid-template-columns: 1fr 1fr 100px;
+    align-items: center;
+    gap: 20px;
+}
+.stats > span:not(#timer) {
+    min-height: 100px;
+    font-size: 20px;
+}
+#timer {
+    width: 100px;
+    height: 100px;
+    min-height: 100px;
+    font-size: 30px;
+}
+@media (max-width: 600px) {
+    .stats {
+        grid-template-columns: 1fr 1fr 75px;
+        gap: 8px;
+    }
+    .stats > span:not(#timer) {
+        min-height: 75px;
+        font-size: 14px;
+    }
+    #timer {
+        width: 75px;
+        height: 75px;
+        min-height: 75px;
+        font-size: 23px;
+    }
+}

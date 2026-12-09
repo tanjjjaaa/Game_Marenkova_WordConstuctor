@@ -1,0 +1,152 @@
+/* Цветовая палитра и переменные */
+:root {
+    --color-background: #f3eddf;
+    --color-surface: #fffdf7;
+    --color-primary: #315d86;
+    --color-primary-hover: #244766;
+    --color-terracotta: #bd6048;
+    --color-sage: #8fa8bf;
+    --color-yellow: #e6b94f;
+    --color-text: #30343b;
+    --color-muted: #6d6b66;
+    --color-border: #c9bda8;
+    --color-success: #365c49;
+    --color-success-bg: #e5eddf;
+    --color-error: #ad5144;
+    --color-error-bg: #f8e5df;
+    --radius-small: 5px;
+    --radius-medium: 5px;
+    --radius-large: 6px;
+    --shadow: 0 8px 30px rgba(85, 65, 45, 0.08);
+    --font-main: Arial, Helvetica, sans-serif;
+}
+/* Общие настройки */
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-main);
+    font-size: 17px;
+    line-height: 1.5;
+}
+main {
+    position: relative;
+    width: calc(100% - 40px);
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 40px;
+    background-color: var(--color-surface);
+    border-radius: var(--radius-large);
+    box-shadow: var(--shadow);
+}
+h1,
+h2,
+h3 {
+    margin-top: 0;
+    color: var(--color-primary);
+    line-height: 1.2;
+}
+h1 {
+    font-size: 36px;
+    font-weight: 700;
+}
+h2 {
+    font-size: 26px;
+    font-weight: 600;
+}
+p {
+    margin-top: 0;
+}
+a {
+    color: var(--color-primary);
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+[hidden] {
+    display: none !important;
+}
+/* Кнопки */
+button {
+    padding: 13px 24px;
+    margin: 5px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-small);
+    background-color: var(--color-primary);
+    color: white;
+    font-family: var(--font-main);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background-color 0.2s,
+        transform 0.2s,
+        box-shadow 0.2s;
+}
+button:hover:not(:disabled) {
+    background-color: var(--color-primary-hover);
+    transform: translateY(-2px);
+}
+button:active:not(:disabled) {
+    transform: translateY(0);
+}
+button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--color-yellow);
+    outline-offset: 4px;
+}
+.secondary {
+    background-color: #eee7dc;
+    color: var(--color-primary);
+    border: 1px solid var(--color-border);
+}
+.secondary:hover:not(:disabled) {
+    background-color: #eee7dc;
+}
+/* Поля ввода */
+input {
+    display: block;
+    width: 100%;
+    padding: 14px 20px;
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-medium);
+    font-family: var(--font-main);
+    font-size: 18px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+input::placeholder {
+    color: var(--color-muted);
+}
+input:focus {
+    border-color: var(--color-primary);
+}
+[hidden] {
+    display: none !important;
+}
+body {
+    background-image: repeating-linear-gradient(0deg, transparent 0 31px, #d9cdb633 31px 32px), repeating-linear-gradient(90deg, transparent 0 31px, #d9cdb633 31px 32px);
+}
+main:not(.start-container) {
+    border: 1px solid #c9bda8;
+    box-shadow: 3px 4px 0 #d8cdb8;
+}
+/* Оформление без рамок */
+main:not(.start-container) {
+    border-color: transparent;
+    box-shadow: none;
+}
+.secondary {
+    border-color: transparent;
+}
