@@ -1,0 +1,140 @@
+/* Адаптация под планшеты */
+@media (max-width: 1000px) {
+    .letter-decoration {
+        display: none;
+    }
+    .start-card {
+        padding: 40px 35px 35px;
+    }
+}
+/* Адаптация под телефоны */
+@media (max-width: 600px) {
+    body {
+        font-size: 15px;
+    }
+    main {
+        width: calc(100% - 24px);
+        margin: 20px auto;
+        padding: 20px;
+    }
+    h1 {
+        font-size: 27px;
+    }
+    h2 {
+        font-size: 22px;
+    }
+    .start-container {
+        width: calc(100% - 30px);
+        margin: 25px auto;
+        padding: 0;
+    }
+    .game-label {
+        padding: 10px 25px;
+        font-size: 16px;
+    }
+    .start-card {
+        padding: 50px 20px 30px;
+    }
+    .game-description {
+        font-size: 18px;
+    }
+    .game-info {
+        gap: 6px;
+    }
+    .game-info span {
+        padding: 5px 10px;
+        font-size: 12px;
+    }
+    .start-button {
+        font-size: 19px;
+    }
+    .button-arrow {
+        right: 18px;
+        font-size: 23px;
+    }
+    .rating-link {
+        font-size: 17px;
+    }
+    .stats {
+        gap: 8px;
+    }
+    .stats span {
+        min-height: 50px;
+        font-size: 13px;
+    }
+    #question {
+        font-size: 23px;
+    }
+    #board {
+        min-height: 120px;
+        padding: 15px;
+        gap: 10px;
+    }
+    .answer {
+        padding: 15px;
+    }
+    .word {
+        min-width: 65px;
+        padding: 10px 14px;
+        font-size: 17px;
+    }
+    button {
+        padding: 11px 15px;
+        font-size: 14px;
+    }
+    th,
+    td {
+        padding: 10px 5px;
+        font-size: 13px;
+    }
+    .shape {
+        opacity: 0.65;
+    }
+}
+@media (max-width: 600px) {
+    .word-image {
+        max-width: 100px;
+        height: 25px;
+    }
+}
+@media (max-width: 600px) {
+    #board.motion-board {
+        height: 360px;
+    }
+    .motion-board .floating-word {
+        padding: 9px 7px;
+    }
+}
+@media (max-width: 400px) {
+    main {
+        padding: 12px;
+    }
+    .stats {
+        gap: 4px;
+    }
+    .stats span {
+        padding: 5px;
+        font-size: 12px;
+    }
+    .motion-board .floating-word {
+        font-size: 12px;
+        padding: 7px 4px;
+    }
+    table {
+        width: 100%;
+        table-layout: fixed;
+    }
+    th, td {
+        padding: 7px 3px;
+        font-size: 11px;
+        overflow-wrap: anywhere;
+    }
+}
+@media (max-width: 600px) {
+    .start-card {
+        padding: 24px 16px;
+    }
+    .start-card::before {
+        font-size: 20px;
+    }
+}

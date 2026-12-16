@@ -1,0 +1,22 @@
+#analysis-toggle {
+    margin: 0 0 20px;
+}
+#analysis {
+    margin-bottom: 30px;
+    padding: 18px;
+    background: var(--color-background);
+    border-radius: var(--radius-medium);
+}
+#analysis article {
+    padding: 12px;
+    margin-bottom: 10px;
+    background: var(--color-surface);
+    border-left: 3px solid var(--color-terracotta);
+    overflow-wrap: anywhere;
+}
+#analysis article p {
+    margin: 5px 0;
+}
+#analysis h3 {
+    margin-top: 20px;
+}

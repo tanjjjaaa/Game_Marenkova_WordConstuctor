@@ -1,0 +1,174 @@
+/* Дополнительные эффекты */
+#score {
+    position: relative;
+}
+.score-value {
+    position: relative;
+    font: inherit;
+}
+.score-pop {
+    position: absolute;
+    left: calc(100% + 8px);
+    top: 0;
+    white-space: nowrap;
+    color: var(--color-success);
+    pointer-events: none;
+    animation: score-fade 1s ease-out forwards;
+}
+.score-pop.negative {
+    color: var(--color-error);
+}
+@keyframes score-fade {
+    0%, 25% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+#timer.timer-urgent {
+    animation: timer-pulse .7s ease-in-out infinite alternate;
+}
+@keyframes timer-pulse {
+    from {
+        transform:scale(1)
+    }
+    to {
+        transform:scale(1.07)
+    }
+}
+.confetti-layer {
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:10000;
+}
+/* Компактная раскладка без вертикальной прокрутки */
+body.start-page, body.game-page {
+    height:100vh;
+    height:100dvh;
+    min-height:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+}
+.start-page .start-container, .game-page main {
+    margin:0;
+    flex-shrink:0;
+}
+.game-page main {
+    padding: clamp(12px, 2.5vh, 30px);
+}
+.game-page h1 {
+    margin-bottom:12px;
+}
+.game-page .stats {
+    margin-bottom:12px;
+}
+.game-page .difficulty {
+    margin-bottom:8px;
+}
+.game-page #instruction {
+    margin-bottom:12px;
+}
+.game-page #board, .game-page .answer {
+    margin-bottom:10px;
+}
+.game-page #feedback {
+    margin:6px 0;
+    min-height:44px;
+    padding:6px 10px;
+}
+@media (max-height: 800px) {
+    .game-page .stats {
+        grid-template-columns:1fr 1fr 65px;
+        gap:12px;
+    }
+    .game-page .stats > span:not(#timer) {
+        min-height:65px;
+        font-size:17px;
+    }
+    .game-page #timer {
+        width:65px;
+        height:65px;
+        min-height:65px;
+        font-size:23px;
+    }
+    .game-page #board {
+        min-height:100px;
+        padding:12px;
+    }
+    .game-page #board.motion-board {
+        height:280px;
+        padding:0;
+    }
+    .game-page .answer {
+        min-height:80px;
+        padding:10px;
+    }
+    .game-page .fix-remove-mode .fix-trash {
+        min-height:76px;
+    }
+    .game-page .word {
+        padding:10px 14px;
+    }
+    .start-page .start-card {
+        padding:24px 25px;
+    }
+    .start-page .start-header h1 {
+        margin-bottom:14px;
+    }
+}
+
+/* Надпись при успешном завершении уровня */
+.celebration-message {
+    position: fixed;
+    top: clamp(40px, 13vh, 130px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 82vw;
+    text-align: center;
+    white-space: nowrap;
+    font-family: 'Arial Rounded MT Bold', 'Nunito', 'Arial Black', sans-serif;
+    font-size: clamp(14px, 3.6vw, 48px);
+    font-weight: 900;
+    line-height: 1.4;
+    letter-spacing: 1px;
+    color: #315d86;
+    pointer-events: none;
+    z-index: 10001;
+    animation: celebration-fade 2.5s ease-in-out forwards;
+}
+
+.celebration-message span {
+    display: inline-block;
+    -webkit-text-stroke: 4px #F2DFC0;
+    paint-order: stroke fill;
+    text-shadow: 0 3px 0 #F2DFC0;
+}
+@keyframes celebration-fade {
+    0% {
+        opacity: 0;
+    }
+    12%, 60% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .celebration-message {
+        animation: none;
+    }
+}
+
+/* Запрет выделения текста на кнопках */
+button {
+    user-select: none;
+    -webkit-user-select: none;
+}
